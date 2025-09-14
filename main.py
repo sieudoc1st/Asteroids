@@ -3,6 +3,7 @@ from constants import *
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 
 def main():
     pygame.init()
@@ -11,10 +12,12 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group() # Tạo nhóm mới
 
     Player.containers = updatable, drawable
     Asteroid.containers = asteroids, updatable, drawable
     AsteroidField.containers = updatable,
+    Shot.containers = shots, updatable, drawable # Thiết lập container cho Shot
 
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, PLAYER_RADIUS)
     asteroid_field = AsteroidField()
@@ -29,7 +32,6 @@ def main():
 
         updatable.update(dt)
 
-        # Kiểm tra va chạm sau khi cập nhật
         for asteroid in asteroids:
             if player.collides_with(asteroid):
                 print("Game over!")
