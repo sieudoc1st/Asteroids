@@ -38,13 +38,12 @@ def main():
                 print("Game over!")
                 return
         
-        # Thêm vòng lặp va chạm giữa đạn và tiểu hành tinh
+        # Sửa đổi vòng lặp va chạm giữa đạn và tiểu hành tinh
         for shot in shots:
             for asteroid in asteroids:
                 if shot.collides_with(asteroid):
-                    # Nếu va chạm, xóa cả đạn và tiểu hành tinh
                     shot.kill()
-                    asteroid.kill()
+                    asteroid.split() # Gọi phương thức split() mới
 
         screen.fill((0, 0, 0))
         for item in drawable:
