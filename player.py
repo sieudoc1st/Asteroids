@@ -7,14 +7,15 @@ class Player(CircleShape):
     def __init__(self, x, y, radius):
         super().__init__(x, y, radius)
         self.rotation = 0
+        self.shot_timer = 0  # Thêm biến đếm thời gian
 
     def shoot(self):
-        # Tạo một viên đạn mới tại vị trí của người chơi
         shot = Shot(self.position.x, self.position.y)
         
-        # Đặt vận tốc cho viên đạn
         forward_vector = pygame.Vector2(0, 1).rotate(self.rotation)
         shot.velocity = forward_vector * PLAYER_SHOOT_SPEED
+
+        self.shot_timer = PLAYER_SHOOT_COOLDOWN # Đặt lại bộ đếm khi bắn
 
     def rotate(self, dt):
         self.rotation += PLAYER_TURN_SPEED * dt
@@ -34,7 +35,13 @@ class Player(CircleShape):
             self.move(dt)
         if keys[pygame.K_s]:
             self.move(-dt)
-        if keys[pygame.K_SPACE]:
+        
+        # Giảm bộ đếm thời gian mỗi khung hình
+        if self.shot_timer > 0:
+            self.shot_timer -= dt
+
+        # Chỉ cho phép bắn khi bộ đếm <= 0
+        if keys[pygame.K_SPACE] and self.shot_timer <= 0:
             self.shoot()
 
     def triangle(self):
