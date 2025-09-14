@@ -8,17 +8,14 @@ def main():
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
-    # Tạo các nhóm
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
 
-    # Thiết lập container cho các lớp
     Player.containers = updatable, drawable
     Asteroid.containers = asteroids, updatable, drawable
     AsteroidField.containers = updatable,
 
-    # Tạo các đối tượng
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, PLAYER_RADIUS)
     asteroid_field = AsteroidField()
 
@@ -31,6 +28,12 @@ def main():
                 return
 
         updatable.update(dt)
+
+        # Kiểm tra va chạm sau khi cập nhật
+        for asteroid in asteroids:
+            if player.collides_with(asteroid):
+                print("Game over!")
+                return
 
         screen.fill((0, 0, 0))
         for item in drawable:
