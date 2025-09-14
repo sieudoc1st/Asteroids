@@ -12,12 +12,12 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
-    shots = pygame.sprite.Group() # Tạo nhóm mới
+    shots = pygame.sprite.Group()
 
     Player.containers = updatable, drawable
     Asteroid.containers = asteroids, updatable, drawable
     AsteroidField.containers = updatable,
-    Shot.containers = shots, updatable, drawable # Thiết lập container cho Shot
+    Shot.containers = shots, updatable, drawable
 
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, PLAYER_RADIUS)
     asteroid_field = AsteroidField()
@@ -32,10 +32,19 @@ def main():
 
         updatable.update(dt)
 
+        # Kiểm tra va chạm giữa người chơi và tiểu hành tinh
         for asteroid in asteroids:
             if player.collides_with(asteroid):
                 print("Game over!")
                 return
+        
+        # Thêm vòng lặp va chạm giữa đạn và tiểu hành tinh
+        for shot in shots:
+            for asteroid in asteroids:
+                if shot.collides_with(asteroid):
+                    # Nếu va chạm, xóa cả đạn và tiểu hành tinh
+                    shot.kill()
+                    asteroid.kill()
 
         screen.fill((0, 0, 0))
         for item in drawable:
